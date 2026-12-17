@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미용재료 제품 카탈로그 | 인천·부천 미용재료 도매</title>
+<meta name="description" content="인천·부천 미용실 거래처용 미용재료 카탈로그. 염색·펌·클리닉·두피·기기까지 133가지 품목. 담아서 문자·전화로 바로 주문하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="미용재료 제품 카탈로그 | 인천·부천 미용재료 도매">
+<meta property="og:description" content="염색·펌·클리닉·두피·기기 133가지 품목. 원하는 제품을 담아 문자·전화로 바로 주문하세요.">
+<meta name="theme-color" content="#B85D43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧴%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAF8F5; --card:#FFFFFF; --ink:#1E1B18; --muted:#78716C;
+  --line:#EAE4DC; --accent:#B85D43; --accent-soft:#FDF2EE;
+  --sage:#2F6B4F; --sage-soft:#ECF5F0; --chip:#F2EDE7;
+  --shadow:0 2px 10px rgba(30,27,24,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#161412; --card:#211E1B; --ink:#F5F2EE; --muted:#A8A29E;
+    --line:#332E29; --accent:#E07A5F; --accent-soft:#2D1F1B;
+    --sage:#6EE7B7; --sage-soft:#162921; --chip:#2A2622;
+    --shadow:0 2px 12px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,"Noto Sans KR",sans-serif;
+  line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px calc(120px + env(safe-area-inset-bottom))}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.badge-shop{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:99px;margin-bottom:8px}
+.hero h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.hero-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn-line{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:13px;font-weight:700;padding:10px 14px;border-radius:99px;border:none;cursor:pointer}
+.btn-line.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.guide{display:flex;gap:8px;align-items:flex-start;background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12.5px;color:var(--ink);line-height:1.45}
+.guide b{color:var(--sage)}
+.search-box{position:relative;margin-bottom:10px}
+.search-box input{width:100%;padding:12px 14px 12px 38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;outline:none;-webkit-appearance:none}
+.search-box input:focus{border-color:var(--accent)}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:14px}
+.cats{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;margin-bottom:6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.cat-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat-btn .cnt{font-weight:600;opacity:.65;margin-left:3px;font-size:11.5px}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px;padding:0 2px}
+.grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
+.item-head{display:flex;gap:10px;align-items:flex-start}
+.ico-box{width:38px;height:38px;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;position:relative}
+.rank{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.item-info{min-width:0;flex:1}
+.item-tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.tag-cat{font-size:10.5px;color:var(--muted);background:var(--chip);padding:2px 6px;border-radius:6px}
+.tag-best{font-size:10.5px;font-weight:800;color:var(--sage);background:var(--sage-soft);padding:2px 6px;border-radius:6px}
+.item-name{font-size:15px;font-weight:800;word-break:keep-all;letter-spacing:-.01em}
+.item-desc{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:keep-all;line-height:1.4}
+.item-foot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed var(--line);gap:8px}
+.price-note{font-size:11.5px;color:var(--accent);font-weight:700}
+.stepper{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:3px}
+.step-btn{width:28px;height:28px;border-radius:50%;border:none;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.08);font-family:inherit;padding:0}
+.step-btn.add{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.step-val{min-width:20px;text-align:center;font-size:13px;font-weight:800}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:11px 14px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.10);z-index:20}
+.dock-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dock-sum{font-size:12.5px;color:var(--muted);line-height:1.3}
+.dock-sum b{font-size:15px;color:var(--accent)}
+.btn-pri{border:none;background:var(--accent);color:#fff;border-radius:11px;padding:12px 14px;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit}
+.btn-sec{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:11px;padding:12px 12px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.modal h2{margin:0;font-size:17px;font-weight:800}
+.cart-list{list-style:none;padding:0;margin:0 0 12px}
+.cart-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-list li span{word-break:keep-all}
+.cart-list li strong{white-space:nowrap;color:var(--accent);font-size:13.5px}
+#orderText{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;line-height:1.55;margin-bottom:10px;user-select:text;-webkit-user-select:text;font-family:inherit;resize:vertical}
+.order-btns{display:grid;grid-template-columns:1fr;gap:8px}
+.order-btns a,.order-btns button{width:100%}
+.tip{font-size:11.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:14px;grid-column:1/-1}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge-shop">인천 · 부천 미용재료 도매</span>
+    <h1>미용재료 제품 카탈로그</h1>
+    <p>염색·펌·클리닉·두피·기기까지 <b>133가지</b> 품목을 한눈에.<br>필요한 제품을 담아 <b>문자·전화</b>로 바로 주문하세요.</p>
+    <div class="hero-btns">
+      <a class="btn-line" href="tel:01064493110">📞 전화 주문 010-6449-3110</a>
+      <button class="btn-line ghost" id="btnShare" type="button">🔗 카톡으로 링크 보내기</button>
+    </div>
+  </section>
+
+  <div class="guide">
+    <span>💡</span>
+    <div>처음 오셨다면 <b>인기 BEST</b>부터 보세요. 잘 나가는 제품 12가지를 한 줄 설명과 함께 정리했습니다. 단가는 거래처별로 달라 <b>문자·전화로 안내</b>드립니다.</div>
+  </div>
+
+  <div class="search-box">
+    <span class="search-ico">🔍</span>
+    <input id="q" type="search" placeholder="제품명 검색 (예: 플라스크, 콜라겐펌, 오일, 샴푸)" autocomplete="off">
+  </div>
+
+  <div class="cats" id="cats"></div>
+  <div class="meta-row"><span id="countTxt"></span><span>단가: 거래처별 문의</span></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <b>인천 · 부천 미용실 거래처 전용 도매 카탈로그</b><br>
+    주문·단가 문의 <a href="tel:01064493110" style="color:var(--accent);text-decoration:none;font-weight:700">010-6449-3110</a> · 문자 환영
+  </footer>
+</div>
+
+<div class="dock" id="dock" style="display:none">
+  <div class="dock-inner">
+    <div class="dock-sum">담은 제품 <b id="sumKinds">0</b>종 · <b id="sumQty">0</b>개</div>
+    <button class="btn-pri" id="btnView" type="button">주문서 열기</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🛒 담은 주문 목록</h2>
+      <button class="btn-sec" id="btnClose" type="button" style="padding:7px 11px">닫기</button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <p class="tip">아래 주문서를 문자로 보내시거나 복사해서 카톡으로 보내주세요. 단가는 확인 후 바로 안내드립니다.</p>
+    <textarea id="orderText" readonly rows="6"></textarea>
+    <div class="order-btns">
+      <a class="btn-pri" id="btnSms" href="sms:01064493110">💬 문자로 주문 보내기</a>
+      <button class="btn-sec" id="btnCopy" type="button">📋 주문서 복사</button>
+      <a class="btn-sec" id="btnCall" href="tel:01064493110" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">📞 전화 주문</a>
+      <button class="btn-sec" id="btnClear" type="button" style="color:var(--muted)">목록 비우기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var ITEMS = [{"id":"p0","n":"플라스크염색","cat":"염색·컬러","best":true,"qty":3567,"desc":"선명한 발색 · 미용실 데일리 염모제"},{"id":"p1","n":"컨서스칼라","cat":"염색·컬러","best":true,"qty":2591,"desc":"부드러운 발림 · 가성비 살롱 컬러"},{"id":"p2","n":"퍼펙트콜라겐펌","cat":"펌·매직","best":true,"qty":1579,"desc":"모발 손상 줄인 탄력 콜라겐 펌제"},{"id":"p3","n":"임프레션칼라","cat":"염색·컬러","best":true,"qty":1548,"desc":"윤기 나는 고급 살롱 염모제"},{"id":"p4","n":"오버나이트크림","cat":"클리닉·오일","best":true,"qty":541,"desc":"바르고 자는 손상모 집중 영양 크림"},{"id":"p5","n":"아로즈 매직","cat":"펌·매직","best":true,"qty":281,"desc":"부드러운 찰랑임 · 살롱 매직약"},{"id":"p6","n":"리프레싱 스켈프 샴푸","cat":"두피·샴푸","best":true,"qty":228,"desc":"두피 유분·각질 개운하게 딥클렌징"},{"id":"p7","n":"해든 노트리스칼라","cat":"염색·컬러","best":true,"qty":595,"desc":"저자극 · 깔끔한 새치·멋내기 염색"},{"id":"p8","n":"시그니쳐오일","cat":"클리닉·오일","best":true,"qty":290,"desc":"끈적임 없이 윤기 도는 마무리 헤어 오일"},{"id":"p9","n":"플라스크 파워매직1제","cat":"펌·매직","best":true,"qty":535,"desc":"탄력 유지 · 강한 곱슬용 매직 1제"},{"id":"p10","n":"판타지칼라","cat":"염색·컬러","best":true,"qty":335,"desc":"트렌디한 컬러감의 살롱 염모제"},{"id":"p11","n":"리바이빙 컬크림","cat":"클리닉·오일","best":true,"qty":605,"desc":"처진 컬 살리는 탄력 컬크림"},{"id":"p12","n":"퀴모노엘레","cat":"클리닉·오일","best":false,"qty":100,"desc":"모발 클리닉"},{"id":"p13","n":"브라질필러펌","cat":"펌·매직","best":false,"qty":175,"desc":"볼륨 다운 필러펌"},{"id":"p14","n":"해든 루니크 칼라","cat":"염색·컬러","best":false,"qty":1132,"desc":"살롱 염모제"},{"id":"p15","n":"바이오 릴랙스팩","cat":"펌·매직","best":false,"qty":224,"desc":"모발 이완·진정 팩"},{"id":"p16","n":"히팅펌","cat":"펌·매직","best":false,"qty":102,"desc":"열(히팅) 펌제"},{"id":"p17","n":"바이오 퍼퓸미스트","cat":"두피·샴푸","best":false,"qty":901,"desc":"향 좋은 헤어 미스트"},{"id":"p18","n":"프라스크 펄펌","cat":"펌·매직","best":false,"qty":648,"desc":"펄 타입 펌제"},{"id":"p19","n":"컴포트칼라","cat":"염색·컬러","best":false,"qty":105,"desc":"살롱 염모제"},{"id":"p20","n":"트리트먼트앤실크","cat":"클리닉·오일","best":false,"qty":182,"desc":"트리트먼트"},{"id":"p21","n":"c-40","cat":"클리닉·오일","best":false,"qty":600,"desc":"모발 크리닉"},{"id":"p22","n":"리프레싱 스켈프 토닉","cat":"두피·샴푸","best":false,"qty":161,"desc":"두피 토닉"},{"id":"p23","n":"컬렉스펌","cat":"펌·매직","best":false,"qty":144,"desc":"살롱 펌제"},{"id":"p24","n":"센틀리스펌","cat":"펌·매직","best":false,"qty":244,"desc":"살롱 펌제"},{"id":"p25","n":"뉴겐 그로스테라피","cat":"클리닉·오일","best":false,"qty":183,"desc":"두피 그로스 테라피"},{"id":"p26","n":"리프레싱 스켈프 트리트먼트","cat":"두피·샴푸","best":false,"qty":82,"desc":"두피 트리트먼트"},{"id":"p27","n":"키리쥬 다운펌","cat":"펌·매직","best":false,"qty":120,"desc":"다운펌"},{"id":"p28","n":"해든 라벤더 두피샴푸","cat":"두피·샴푸","best":false,"qty":110,"desc":"라벤더 향 두피 샴푸"},{"id":"p29","n":"콘크리트 가스 스프레이","cat":"염색·컬러","best":false,"qty":201,"desc":"가스 스프레이 타입 염모제"},{"id":"p30","n":"플라스크 5분스피드","cat":"기타·기기","best":false,"qty":93,"desc":""},{"id":"p31","n":"오아시스 크리닉 산성샴푸","cat":"두피·샴푸","best":false,"qty":107,"desc":"크리닉 라인 산성 샴푸"},{"id":"p32","n":"플라스크 산화제","cat":"염색·컬러","best":false,"qty":140,"desc":"플라스크염색 전용 산화제"},{"id":"p33","n":"해든 루니크 실크헤어에센스","cat":"클리닉·오일","best":false,"qty":89,"desc":"실크 헤어 에센스"},{"id":"p34","n":"아로즈 리브인폼","cat":"클리닉·오일","best":false,"qty":78,"desc":"리브인 폼 (세팅·스타일링)"},{"id":"p35","n":"익스트라 샴푸","cat":"두피·샴푸","best":false,"qty":70,"desc":"대용량 살롱 샴푸"},{"id":"p36","n":"라벤더 스켈프팩","cat":"두피·샴푸","best":false,"qty":113,"desc":"두피 진정 팩"},{"id":"p37","n":"파스타 두피보호제","cat":"두피·샴푸","best":false,"qty":75,"desc":"염색·펌 전 두피 보호제"},{"id":"p38","n":"쉐어글로스","cat":"클리닉·오일","best":false,"qty":18,"desc":"광택 마무리제"},{"id":"p39","n":"해든 라벤더 스켈프 팩","cat":"두피·샴푸","best":false,"qty":41,"desc":"라벤더 두피 팩"},{"id":"p40","n":"바이오 산성샴푸","cat":"두피·샴푸","best":false,"qty":64,"desc":"산성 샴푸 (염색·펌 후 모발용)"},{"id":"p41","n":"해든 살롱드아르떼3종세트","cat":"기타·기기","best":false,"qty":30,"desc":"샴푸·트리트먼트 3종 세트"},{"id":"p42","n":"데미","cat":"기타·기기","best":false,"qty":102,"desc":""},{"id":"p43","n":"로이 키핑세트","cat":"기타·기기","best":false,"qty":16,"desc":"로이 키핑 세트"},{"id":"p44","n":"이스티프 탈색약","cat":"염색·컬러","best":false,"qty":38,"desc":"모발 탈색용 블리치"},{"id":"p45","n":"펄샤이닝","cat":"클리닉·오일","best":false,"qty":37,"desc":"펄 광택제"},{"id":"p46","n":"해든 산성샴푸","cat":"두피·샴푸","best":false,"qty":56,"desc":"산성 샴푸 (염색·펌 후 모발용)"},{"id":"p47","n":"슈퍼 픽싱 스타일","cat":"기타·기기","best":false,"qty":73,"desc":"픽싱 스타일링제"},{"id":"p48","n":"이지펌","cat":"펌·매직","best":false,"qty":150,"desc":"간편 펌제"},{"id":"p49","n":"너리싱 샴푸","cat":"두피·샴푸","best":false,"qty":44,"desc":"영양 샴푸"},{"id":"p50","n":"보톡스복구크리닉","cat":"클리닉·오일","best":false,"qty":2,"desc":"손상모 복구 크리닉"},{"id":"p51","n":"너리싱 트리트먼트","cat":"클리닉·오일","best":false,"qty":137,"desc":"영양 트리트먼트"},{"id":"p52","n":"뷰티월드 실크세라 텍스춰펌","cat":"펌·매직","best":false,"qty":120,"desc":"텍스춰펌"},{"id":"p53","n":"피엘 세라티브오일세트","cat":"클리닉·오일","best":false,"qty":24,"desc":"세라티브 오일 세트"},{"id":"p54","n":"오아시스 헤어밤","cat":"클리닉·오일","best":false,"qty":149,"desc":"헤어 밤 (영양·정리)"},{"id":"p55","n":"피엘 중성칼라","cat":"염색·컬러","best":false,"qty":49,"desc":"중성(새치) 칼라"},{"id":"p56","n":"해피원 크리릭","cat":"기타·기기","best":false,"qty":16,"desc":"모발 크리닉"},{"id":"p57","n":"플라스크 파워매직","cat":"펌·매직","best":false,"qty":35,"desc":"매직약"},{"id":"p58","n":"해피원 크리닉","cat":"클리닉·오일","best":false,"qty":40,"desc":"모발 크리닉"},{"id":"p59","n":"프로텍트 스프레이","cat":"클리닉·오일","best":false,"qty":21,"desc":"모발 보호 스프레이"},{"id":"p60","n":"플라스크 조정색","cat":"염색·컬러","best":false,"qty":60,"desc":"염색 색상 조정용 컬러"},{"id":"p61","n":"쉬에뜨염색","cat":"염색·컬러","best":false,"qty":72,"desc":"살롱 염모제"},{"id":"p62","n":"에르노브 닥터스켈프비타민샴푸","cat":"두피·샴푸","best":false,"qty":15,"desc":"두피 비타민 샴푸"},{"id":"p63","n":"에르노브 헤드스파트리트먼트","cat":"클리닉·오일","best":false,"qty":15,"desc":"헤드스파 트리트먼트"},{"id":"p64","n":"로이 리페어 미스트 트리트먼트","cat":"두피·샴푸","best":false,"qty":45,"desc":"손상모 리페어 미스트"},{"id":"p65","n":"jmw드라이기","cat":"기타·기기","best":false,"qty":6,"desc":"미용실 드라이기"},{"id":"p66","n":"줄기세포샴푸","cat":"두피·샴푸","best":false,"qty":10,"desc":"두피 케어 샴푸"},{"id":"p67","n":"메리쯔 아르간오일","cat":"클리닉·오일","best":false,"qty":22,"desc":"아르간 헤어 오일"},{"id":"p68","n":"라코하 왁싱","cat":"기타·기기","best":false,"qty":29,"desc":"왁싱용 왁스"},{"id":"p69","n":"퍼스트크리닉","cat":"클리닉·오일","best":false,"qty":6,"desc":"모발 크리닉"},{"id":"p70","n":"플랑플랑 쿨샴푸","cat":"두피·샴푸","best":false,"qty":73,"desc":"쿨링 샴푸"},{"id":"p71","n":"뉴겐 리액션cmc","cat":"클리닉·오일","best":false,"qty":9,"desc":"CMC 성분 크리닉"},{"id":"p72","n":"에바 레볼루션1","cat":"기타·기기","best":false,"qty":2,"desc":""},{"id":"p73","n":"뉴겐 ppt","cat":"클리닉·오일","best":false,"qty":15,"desc":"모발 단백질 보충 PPT"},{"id":"p74","n":"익스트라 컨디셔너","cat":"기타·기기","best":false,"qty":23,"desc":"대용량 살롱 컨디셔너"},{"id":"p75","n":"뉴겐 티트리에몰리언트","cat":"기타·기기","best":false,"qty":25,"desc":"티트리 두피 에센스"},{"id":"p76","n":"쉬에뜨 가스스프레이","cat":"염색·컬러","best":false,"qty":56,"desc":"스프레이 타입 염모제"},{"id":"p77","n":"디비나칼라","cat":"염색·컬러","best":false,"qty":39,"desc":"살롱 염모제"},{"id":"p78","n":"컨서스 산화제","cat":"염색·컬러","best":false,"qty":17,"desc":"컨서스칼라 전용 산화제"},{"id":"p79","n":"에르노브3종세트","cat":"기타·기기","best":false,"qty":10,"desc":"에르노브 3종 세트"},{"id":"p80","n":"로이 어메이징오일","cat":"클리닉·오일","best":false,"qty":16,"desc":"헤어 오일"},{"id":"p81","n":"후지파지","cat":"기타·기기","best":false,"qty":6,"desc":"펌 로드 고정지(펌지)"},{"id":"p82","n":"서프라리스","cat":"기타·기기","best":false,"qty":9,"desc":"펌제·중화제 라인"},{"id":"p83","n":"커트보","cat":"기타·기기","best":false,"qty":11,"desc":"커트 시술용 케이프"},{"id":"p84","n":"뉴겐 매트왁스","cat":"기타·기기","best":false,"qty":25,"desc":"매트 왁스"},{"id":"p85","n":"나노힐 테라피스트","cat":"클리닉·오일","best":false,"qty":2,"desc":"모발 테라피"},{"id":"p86","n":"나노힐 프로테인마스크","cat":"클리닉·오일","best":false,"qty":3,"desc":"단백질 마스크"},{"id":"p87","n":"라코하 데미지케어","cat":"클리닉·오일","best":false,"qty":12,"desc":"손상모 케어"},{"id":"p88","n":"염색보 소","cat":"염색·컬러","best":false,"qty":16,"desc":"염색 시술용 방수 케이프 (소)"},{"id":"p89","n":"뉴겐 아우라매직","cat":"펌·매직","best":false,"qty":20,"desc":"매직약"},{"id":"p90","n":"로이 아쿠아 쿨샴푸","cat":"두피·샴푸","best":false,"qty":13,"desc":"쿨링 두피 샴푸"},{"id":"p91","n":"바이오 에너제틱 비비칼라","cat":"염색·컬러","best":false,"qty":11,"desc":"새치 커버 비비칼라"},{"id":"p92","n":"라코하 헤나","cat":"클리닉·오일","best":false,"qty":23,"desc":"헤나 염색"},{"id":"p93","n":"jmw매직기","cat":"펌·매직","best":false,"qty":1,"desc":"매직기(고데기)"},{"id":"p94","n":"쉬에뜨 글레이즈","cat":"클리닉·오일","best":false,"qty":23,"desc":"광택 글레이즈"},{"id":"p95","n":"나노힐ppt","cat":"클리닉·오일","best":false,"qty":3,"desc":"단백질(PPT) 앰플"},{"id":"p96","n":"파이모아염색","cat":"염색·컬러","best":false,"qty":20,"desc":"살롱 염모제"},{"id":"p97","n":"바이오 컬링","cat":"펌·매직","best":false,"qty":20,"desc":"컬링(웨이브) 시술제"},{"id":"p98","n":"로이 치오 웨이브로션","cat":"펌·매직","best":false,"qty":50,"desc":"치오 웨이브(펌) 로션"},{"id":"p99","n":"에바 레볼루션2","cat":"기타·기기","best":false,"qty":2,"desc":""},{"id":"p100","n":"강빈 프로바리깡","cat":"기타·기기","best":false,"qty":16,"desc":"바리깡(이발기)"},{"id":"p101","n":"비건탈색","cat":"염색·컬러","best":false,"qty":2,"desc":"비건 탈색약"},{"id":"p102","n":"로이 산화제","cat":"염색·컬러","best":false,"qty":14,"desc":"로이 염모제 전용 산화제"},{"id":"p103","n":"로이 인텐시브 너리싱샴푸","cat":"두피·샴푸","best":false,"qty":8,"desc":"집중 영양 샴푸"},{"id":"p104","n":"로이 과수중화제","cat":"펌·매직","best":false,"qty":18,"desc":"펌 후 과산화 중화제"},{"id":"p105","n":"나노힐 리페어","cat":"클리닉·오일","best":false,"qty":2,"desc":"손상모 리페어"},{"id":"p106","n":"나노힐 코트","cat":"클리닉·오일","best":false,"qty":2,"desc":"모발 코팅"},{"id":"p107","n":"라쿠아Lpp","cat":"기타·기기","best":false,"qty":3,"desc":"단백질(LPP) 앰플"},{"id":"p108","n":"택배중대","cat":"기타·기기","best":false,"qty":18,"desc":"포장용 택배 봉투 (중)"},{"id":"p109","n":"아로즈 액상중화제","cat":"펌·매직","best":false,"qty":17,"desc":"펌 후 액상 중화제"},{"id":"p110","n":"엔씨 보색샴푸","cat":"두피·샴푸","best":false,"qty":5,"desc":"보색(컬러 유지) 샴푸"},{"id":"p111","n":"레쟈날","cat":"기타·기기","best":false,"qty":10,"desc":""},{"id":"p112","n":"jmw오일","cat":"클리닉·오일","best":false,"qty":5,"desc":"헤어 오일"},{"id":"p113","n":"쉬에뜨 구형","cat":"기타·기기","best":false,"qty":16,"desc":"이전 버전 재고"},{"id":"p114","n":"프로폴리스 콜라겐ppt","cat":"클리닉·오일","best":false,"qty":6,"desc":"프로폴리스·콜라겐 단백질 앰플"},{"id":"p115","n":"드라이보","cat":"기타·기기","best":false,"qty":10,"desc":"드라이 시술용 케이프"},{"id":"p116","n":"파이모아 프로텍트크림","cat":"클리닉·오일","best":false,"qty":3,"desc":"염색 전 두피 보호 크림"},{"id":"p117","n":"임프레션칼라 산화제","cat":"염색·컬러","best":false,"qty":7,"desc":"임프레션칼라 전용 산화제"},{"id":"p118","n":"pl통젤","cat":"기타·기기","best":false,"qty":12,"desc":"젤 타입 스타일링제"},{"id":"p119","n":"비움샴푸","cat":"두피·샴푸","best":false,"qty":4,"desc":"두피 정돈 샴푸"},{"id":"p120","n":"수건","cat":"기타·기기","best":false,"qty":30,"desc":"미용실용 수건"},{"id":"p121","n":"바이오 샴푸","cat":"두피·샴푸","best":false,"qty":6,"desc":"살롱 샴푸"},{"id":"p122","n":"택배소","cat":"기타·기기","best":false,"qty":12,"desc":"포장용 택배 봉투 (소)"},{"id":"p123","n":"이어캡","cat":"기타·기기","best":false,"qty":2,"desc":"시술할 때 귀 보호용 캡"},{"id":"p124","n":"염색보 대","cat":"염색·컬러","best":false,"qty":2,"desc":"염색 시술용 방수 케이프 (대)"},{"id":"p125","n":"오버나이트 증정용","cat":"기타·기기","best":false,"qty":2,"desc":"증정용 오버나이트크림"},{"id":"p126","n":"뉴겐 ph","cat":"클리닉·오일","best":false,"qty":1,"desc":"pH 밸런싱제"},{"id":"p127","n":"데미산화제","cat":"염색·컬러","best":false,"qty":1,"desc":"데미 칼라 전용 산화제"},{"id":"p128","n":"하수오 왁싱","cat":"기타·기기","best":false,"qty":1,"desc":"왁싱용 왁스"},{"id":"p129","n":"부직포","cat":"기타·기기","best":false,"qty":1,"desc":"시술·정리용 부직포"},{"id":"p130","n":"페이스필름","cat":"기타·기기","best":false,"qty":1,"desc":"시술할 때 얼굴 보호용 필름"},{"id":"p131","n":"장갑","cat":"기타·기기","best":false,"qty":1,"desc":"염색·시술용 장갑"},{"id":"p132","n":"디바매직기행사용","cat":"펌·매직","best":false,"qty":4,"desc":"행사용 매직기"}];
+var CATS = [
+  {name: "인기 BEST", key: "best"},
+  {name: "전체", key: "all"},
+  {name: "염색·컬러", key: "cat"},
+  {name: "펌·매직", key: "cat"},
+  {name: "클리닉·오일", key: "cat"},
+  {name: "두피·샴푸", key: "cat"},
+  {name: "기타·기기", key: "cat"}
+];
+var ICONS = {"염색·컬러": "🎨", "펌·매직": "✨", "클리닉·오일": "💧", "두피·샴푸": "🌿", "기타·기기": "🧴"};
+var PHONE = "01064493110";
+var PHONE_PRETTY = "010-6449-3110";
+
+var curCat = "인기 BEST";
+var curQ = "";
+var cart = {};
+
+try {
+  var saved = JSON.parse(localStorage.getItem("cat::cart") || "{}");
+  if (saved && typeof saved === "object") {
+    for (var k in saved) {
+      if (Object.prototype.hasOwnProperty.call(saved, k)) cart[k] = saved[k];
+    }
+  }
+} catch (e) {}
+
+function saveCart() {
+  try { localStorage.setItem("cat::cart", JSON.stringify(cart)); } catch (e) {}
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.className = "toast"; }, 2100);
+}
+
+function countFor(c) {
+  if (c.name === "전체") return ITEMS.length;
+  if (c.name === "인기 BEST") {
+    var n = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].best) n++;
+    return n;
+  }
+  var m = 0;
+  for (var j = 0; j < ITEMS.length; j++) if (ITEMS[j].cat === c.name) m++;
+  return m;
+}
+
+function renderCats() {
+  var box = document.getElementById("cats");
+  box.textContent = "";
+  CATS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cat-btn" + (c.name === curCat ? " on" : "");
+    b.appendChild(document.createTextNode(c.name));
+    var s = document.createElement("span");
+    s.className = "cnt";
+    s.textContent = String(countFor(c));
+    b.appendChild(s);
+    b.onclick = function () { curCat = c.name; renderCats(); renderGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    box.appendChild(b);
+  });
+}
+
+function filtered() {
+  var qn = curQ.trim().toLowerCase().replace(/\s+/g, "");
+  return ITEMS.filter(function (it) {
+    if (qn) {
+      var hay = (it.n + " " + (it.desc || "") + " " + it.cat).toLowerCase().replace(/\s+/g, "");
+      return hay.indexOf(qn) >= 0;
+    }
+    if (curCat === "인기 BEST" && !it.best) return false;
+    if (curCat !== "전체" && curCat !== "인기 BEST" && it.cat !== curCat) return false;
+    return true;
+  });
+}
+
+function renderGrid() {
+  var grid = document.getElementById("grid");
+  grid.textContent = "";
+  var list = filtered();
+  var label = curQ.trim() ? "'" + curQ.trim() + "' 검색" : curCat;
+  document.getElementById("countTxt").textContent = label + " " + list.length + "개";
+  if (!list.length) {
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "검색된 제품이 없습니다. 다른 이름으로 검색하거나 '전체' 탭에서 찾아보세요.";
+    grid.appendChild(e);
+    return;
+  }
+  list.forEach(function (it) {
+    var card = document.createElement("div");
+    card.className = "item";
+
+    var head = document.createElement("div");
+    head.className = "item-head";
+
+    var ico = document.createElement("div");
+    ico.className = "ico-box";
+    ico.textContent = ICONS[it.cat] || "🧴";
+    if (it.best) {
+      var rank = document.createElement("div");
+      rank.className = "rank";
+      rank.textContent = String(ITEMS.indexOf(it) + 1);
+      ico.appendChild(rank);
+    }
+
+    var info = document.createElement("div");
+    info.className = "item-info";
+
+    var tags = document.createElement("div");
+    tags.className = "item-tags";
+    var tc = document.createElement("span");
+    tc.className = "tag-cat";
+    tc.textContent = it.cat;
+    tags.appendChild(tc);
+    if (it.best) {
+      var tb = document.createElement("span");
+      tb.className = "tag-best";
+      tb.textContent = "인기";
+      tags.appendChild(tb);
+    }
+
+    var nm = document.createElement("div");
+    nm.className = "item-name";
+    nm.textContent = it.n;
+
+    info.appendChild(tags);
+    info.appendChild(nm);
+    if (it.desc) {
+      var ds = document.createElement("div");
+      ds.className = "item-desc";
+      ds.textContent = it.desc;
+      info.appendChild(ds);
+    }
+
+    head.appendChild(ico);
+    head.appendChild(info);
+
+    var foot = document.createElement("div");
+    foot.className = "item-foot";
+    var pr = document.createElement("span");
+    pr.className = "price-note";
+    pr.textContent = "단가 문의";
+
+    var st = document.createElement("div");
+    st.className = "stepper";
+    var qty = cart[it.id] || 0;
+
+    if (qty > 0) {
+      var bm = document.createElement("button");
+      bm.type = "button";
+      bm.className = "step-btn";
+      bm.textContent = "−";
+      bm.onclick = function () { setQty(it.id, (cart[it.id] || 0) - 1); };
+      var sv = document.createElement("span");
+      sv.className = "step-val";
+      sv.textContent = String(qty);
+      st.appendChild(bm);
+      st.appendChild(sv);
+    }
+    var bp = document.createElement("button");
+    bp.type = "button";
+    bp.className = "step-btn add";
+    bp.textContent = "+";
+    bp.onclick = function () { setQty(it.id, (cart[it.id] || 0) + 1); };
+    st.appendChild(bp);
+
+    foot.appendChild(pr);
+    foot.appendChild(st);
+    card.appendChild(head);
+    card.appendChild(foot);
+    grid.appendChild(card);
+  });
+}
+
+function setQty(id, q) {
+  if (q <= 0) delete cart[id];
+  else cart[id] = q;
+  saveCart();
+  renderGrid();
+  renderDock();
+}
+
+function cartEntries() {
+  var out = [];
+  ITEMS.forEach(function (it) {
+    var q = cart[it.id] || 0;
+    if (q > 0) out.push({ item: it, qty: q });
+  });
+  return out;
+}
+
+function renderDock() {
+  var entries = cartEntries();
+  var dock = document.getElementById("dock");
+  if (!entries.length) {
+    dock.style.display = "none";
+    return;
+  }
+  dock.style.display = "block";
+  var total = 0;
+  entries.forEach(function (e) { total += e.qty; });
+  document.getElementById("sumKinds").textContent = String(entries.length);
+  document.getElementById("sumQty").textContent = String(total);
+}
+
+function buildOrderText() {
+  var entries = cartEntries();
+  var lines = ["[미용재료 주문 요청]"];
+  entries.forEach(function (e) {
+    lines.push("- " + e.item.n + " : " + e.qty + "개");
+  });
+  lines.push("");
+  lines.push("(가게 이름:            )");
+  lines.push("단가는 확인 부탁드립니다. " + PHONE_PRETTY);
+  return lines.join("\n");
+}
+
+function updateSms() {
+  var body = buildOrderText();
+  var href = "sms:" + PHONE + "?&body=" + encodeURIComponent(body);
+  document.getElementById("btnSms").setAttribute("href", href);
+}
+
+function openModal() {
+  var entries = cartEntries();
+  if (!entries.length) {
+    document.getElementById("modalBg").className = "modal-bg";
+    toast("담은 제품이 없습니다.");
+    return;
+  }
+  var ul = document.getElementById("cartList");
+  ul.textContent = "";
+  entries.forEach(function (e) {
+    var li = document.createElement("li");
+    var sp = document.createElement("span");
+    sp.textContent = e.item.n;
+    var rt = document.createElement("strong");
+    rt.textContent = e.qty + "개";
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.textContent = "✕";
+    rm.style.cssText = "border:none;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px";
+    rm.onclick = function () { setQty(e.item.id, 0); openModal(); };
+    var right = document.createElement("div");
+    right.style.cssText = "display:flex;align-items:center;gap:4px";
+    right.appendChild(rt);
+    right.appendChild(rm);
+    li.appendChild(sp);
+    li.appendChild(right);
+    ul.appendChild(li);
+  });
+  document.getElementById("orderText").value = buildOrderText();
+  updateSms();
+  document.getElementById("modalBg").className = "modal-bg open";
+}
+
+function copyOrder() {
+  var ta = document.getElementById("orderText");
+  var txt = ta.value;
+  var done = function () { toast("주문서를 복사했어요. 카톡에 붙여넣기 하세요!"); };
+  var fallback = function () {
+    try {
+      ta.removeAttribute("readonly");
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand("copy");
+      ta.setAttribute("readonly", "readonly");
+      if (ok) done();
+      else toast("길게 눌러 전체 선택 후 복사해 주세요.");
+    } catch (e) {
+      toast("길게 눌러 전체 선택 후 복사해 주세요.");
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function shareLink() {
+  var url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: "미용재료 제품 카탈로그", text: "인천·부천 미용재료 도매 카탈로그입니다. 필요한 제품 담아서 문자 주세요!", url: url })
+      .catch(function () {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요. 카톡에 붙여넣기 하세요!"); },
+      function () { toast(url); });
+  } else {
+    toast(url);
+  }
+}
+
+document.getElementById("q").addEventListener("input", function (e) { curQ = e.target.value; renderGrid(); });
+document.getElementById("btnView").onclick = openModal;
+document.getElementById("btnClose").onclick = function () { document.getElementById("modalBg").className = "modal-bg"; };
+document.getElementById("modalBg").onclick = function (e) { if (e.target === this) this.className = "modal-bg"; };
+document.getElementById("orderText").onclick = function () { this.select(); };
+document.getElementById("btnCopy").onclick = copyOrder;
+document.getElementById("btnSms").onclick = function () { updateSms(); };
+document.getElementById("btnClear").onclick = function () {
+  cart = {};
+  saveCart();
+  renderGrid();
+  renderDock();
+  document.getElementById("modalBg").className = "modal-bg";
+  toast("주문 목록을 비웠습니다.");
+};
+document.getElementById("btnShare").onclick = shareLink;
+
+renderCats();
+renderGrid();
+renderDock();
+</script>
+</body>
+</html>
