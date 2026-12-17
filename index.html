@@ -75,7 +75,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .detail-body{margin-top:14px;padding:13px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .detail-body h3{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--sage);letter-spacing:.03em}
 .detail-body p{margin:0;font-size:13px;line-height:1.65;color:var(--muted);word-break:keep-all}
-.detail-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.detail-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .detail-foot .label{font-size:13px;font-weight:800;color:var(--muted)}
 .detail-photo{margin:2px 0 10px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .detail-photo img{display:block;width:100%;max-height:260px;object-fit:contain;background:#fff}
@@ -86,7 +86,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .detail-body p.dsummary{font-size:13px;color:var(--ink);line-height:1.55;margin:0 0 8px;word-break:keep-all}
 .detail-body .detail-note{margin:10px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
 .ico-box.has-img{width:52px;height:52px;padding:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:visible}
-.ico-box img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.ico-box img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:9px}
 .stepper{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:3px}
 .step-btn{width:28px;height:28px;border-radius:50%;border:none;background:var(--card);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.08);font-family:inherit;padding:0}
 .step-btn.add{background:var(--accent);color:#fff;border:1px solid var(--accent)}
@@ -187,14 +187,14 @@ footer b{color:var(--ink)}
     <div class="detail-price" id="dPrice"></div>
     <div class="detail-amt" id="dAmt"></div>
     <div class="detail-desc" id="dDesc"></div>
+    <div class="detail-foot">
+      <span class="label">수량</span>
+      <div class="stepper" id="dStepper"></div>
+    </div>
     <div class="detail-body">
       <h3>상세 안내</h3>
       <div id="dBody"></div>
       <p class="detail-note" id="dNote"></p>
-    </div>
-    <div class="detail-foot">
-      <span class="label">수량</span>
-      <div class="stepper" id="dStepper"></div>
     </div>
   </div>
 </div>
