@@ -115,6 +115,37 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:14px;grid-column:1/-1}
 footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
 footer b{color:var(--ink)}
+.pick-btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pick-btn.has{background:var(--accent);color:#fff;border-color:var(--accent)}
+.opt-sec{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
+.opt-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+.opt-head h3{margin:0;font-size:12.5px;font-weight:800;color:var(--ink)}
+.opt-head span{font-size:11px;font-weight:700;color:var(--muted)}
+.opt-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.opt-chips::-webkit-scrollbar{display:none}
+.opt-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.opt-chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt-chip b{font-weight:800;margin-left:4px;color:var(--accent)}
+.opt-chip.on b{color:var(--bg)}
+.opt-rows{max-height:264px;overflow:auto;border-top:1px solid var(--line)}
+.opt-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.opt-row.on{background:var(--accent-soft);border-radius:9px;padding:6px 7px;margin:0 -7px;border-bottom-color:transparent}
+.opt-grp{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);background:var(--chip);border-radius:6px;padding:2px 6px}
+.opt-code{flex:1;font-size:14px;font-weight:800;font-family:"JetBrains Mono",monospace;letter-spacing:.01em}
+.opt-row .stepper{flex:0 0 auto}
+.step-btn:disabled{opacity:.35;cursor:default}
+.opt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.opt-sum{font-size:12.5px;font-weight:700;color:var(--muted)}
+.opt-sum b{font-size:15px;color:var(--accent)}
+.cart-row{flex-wrap:wrap;row-gap:5px}
+.cart-info{flex:1 1 100%;min-width:0}
+.cart-name{font-size:13.5px;font-weight:800;word-break:keep-all;line-height:1.4}
+.cart-name em{font-style:normal;color:var(--accent)}
+.cart-sub{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.cart-ctl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.cart-del{border:none;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;padding:2px 4px;font-family:inherit}
+.cart-total{font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 10px}
+.cart-total b{font-size:15px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -163,6 +194,7 @@ footer b{color:var(--ink)}
       <button class="btn-sec" id="btnClose" type="button" style="padding:7px 11px">닫기</button>
     </div>
     <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-total" id="cartSum"></div>
     <p class="tip">아래 주문서를 문자로 보내시거나 복사해서 카톡으로 보내주세요. 표시 단가가 없는 품목은 확인 후 바로 안내드립니다.</p>
     <textarea id="orderText" readonly rows="6"></textarea>
     <div class="order-btns">
@@ -187,7 +219,7 @@ footer b{color:var(--ink)}
     <div class="detail-price" id="dPrice"></div>
     <div class="detail-amt" id="dAmt"></div>
     <div class="detail-desc" id="dDesc"></div>
-    <div class="detail-foot">
+    <div class="detail-foot" id="dFoot">
       <span class="label">수량</span>
       <div class="stepper" id="dStepper"></div>
     </div>
@@ -196,6 +228,18 @@ footer b{color:var(--ink)}
       <div id="dBody"></div>
       <p class="detail-note" id="dNote"></p>
     </div>
+    <div class="opt-sec" id="dOptSec" style="display:none">
+      <div class="opt-head">
+        <h3>🎨 색상별 수량 선택</h3>
+        <span>호수를 눌러 담으세요</span>
+      </div>
+      <div class="opt-chips" id="dOptChips"></div>
+      <div class="opt-rows" id="dOptRows"></div>
+      <div class="opt-foot">
+        <div class="opt-sum" id="dOptSum"></div>
+        <button class="btn-pri" id="dOptDone" type="button">완료</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -203,7 +247,8 @@ footer b{color:var(--ink)}
 
 <script>
 var ITEMS = [{"id":"p0","n":"플라스크 보타니 헤어칼라","cat":"염색·컬러","best":true,"qty":3567,"desc":"선명한 발색 · 미용실 데일리 염모제","price":5500,"img":"images/flask-botani.jpg"},{"id":"p1","n":"컨서스칼라","cat":"염색·컬러","best":true,"qty":2591,"desc":"부드러운 발림 · 가성비 살롱 컬러"},{"id":"p2","n":"퍼펙트콜라겐펌","cat":"펌·매직","best":true,"qty":1579,"desc":"모발 손상 줄인 탄력 콜라겐 펌제"},{"id":"p3","n":"임프레션칼라","cat":"염색·컬러","best":true,"qty":1548,"desc":"윤기 나는 고급 살롱 염모제"},{"id":"p4","n":"오버나이트크림","cat":"클리닉·오일","best":true,"qty":541,"desc":"바르고 자는 손상모 집중 영양 크림"},{"id":"p5","n":"아로즈 매직","cat":"펌·매직","best":true,"qty":281,"desc":"부드러운 찰랑임 · 살롱 매직약"},{"id":"p6","n":"리프레싱 스켈프 샴푸","cat":"두피·샴푸","best":true,"qty":228,"desc":"두피 유분·각질 개운하게 딥클렌징"},{"id":"p7","n":"해든 노트리스칼라","cat":"염색·컬러","best":true,"qty":595,"desc":"저자극 · 깔끔한 새치·멋내기 염색"},{"id":"p8","n":"시그니쳐오일","cat":"클리닉·오일","best":true,"qty":290,"desc":"끈적임 없이 윤기 도는 마무리 헤어 오일"},{"id":"p9","n":"플라스크 파워매직1제","cat":"펌·매직","best":true,"qty":535,"desc":"탄력 유지 · 강한 곱슬용 매직 1제"},{"id":"p10","n":"판타지칼라","cat":"염색·컬러","best":true,"qty":335,"desc":"트렌디한 컬러감의 살롱 염모제"},{"id":"p11","n":"리바이빙 컬크림","cat":"클리닉·오일","best":true,"qty":605,"desc":"처진 컬 살리는 탄력 컬크림"},{"id":"p12","n":"퀴모노엘레","cat":"클리닉·오일","best":false,"qty":100,"desc":"모발 클리닉"},{"id":"p13","n":"브라질필러펌","cat":"펌·매직","best":false,"qty":175,"desc":"볼륨 다운 필러펌"},{"id":"p14","n":"해든 루니크 칼라","cat":"염색·컬러","best":false,"qty":1132,"desc":"살롱 염모제"},{"id":"p15","n":"바이오 릴랙스팩","cat":"펌·매직","best":false,"qty":224,"desc":"모발 이완·진정 팩"},{"id":"p16","n":"히팅펌","cat":"펌·매직","best":false,"qty":102,"desc":"열(히팅) 펌제"},{"id":"p17","n":"바이오 퍼퓸미스트","cat":"두피·샴푸","best":false,"qty":901,"desc":"향 좋은 헤어 미스트"},{"id":"p18","n":"프라스크 펄펌","cat":"펌·매직","best":false,"qty":648,"desc":"펄 타입 펌제"},{"id":"p19","n":"컴포트칼라","cat":"염색·컬러","best":false,"qty":105,"desc":"살롱 염모제"},{"id":"p20","n":"트리트먼트앤실크","cat":"클리닉·오일","best":false,"qty":182,"desc":"트리트먼트"},{"id":"p21","n":"c-40","cat":"클리닉·오일","best":false,"qty":600,"desc":"모발 크리닉"},{"id":"p22","n":"리프레싱 스켈프 토닉","cat":"두피·샴푸","best":false,"qty":161,"desc":"두피 토닉"},{"id":"p23","n":"컬렉스펌","cat":"펌·매직","best":false,"qty":144,"desc":"살롱 펌제"},{"id":"p24","n":"센틀리스펌","cat":"펌·매직","best":false,"qty":244,"desc":"살롱 펌제"},{"id":"p25","n":"뉴겐 그로스테라피","cat":"클리닉·오일","best":false,"qty":183,"desc":"두피 그로스 테라피"},{"id":"p26","n":"리프레싱 스켈프 트리트먼트","cat":"두피·샴푸","best":false,"qty":82,"desc":"두피 트리트먼트"},{"id":"p27","n":"키리쥬 다운펌","cat":"펌·매직","best":false,"qty":120,"desc":"다운펌"},{"id":"p28","n":"해든 라벤더 두피샴푸","cat":"두피·샴푸","best":false,"qty":110,"desc":"라벤더 향 두피 샴푸"},{"id":"p29","n":"콘크리트 가스 스프레이","cat":"염색·컬러","best":false,"qty":201,"desc":"가스 스프레이 타입 염모제"},{"id":"p30","n":"플라스크 5분스피드","cat":"기타·기기","best":false,"qty":93,"desc":""},{"id":"p31","n":"오아시스 크리닉 산성샴푸","cat":"두피·샴푸","best":false,"qty":107,"desc":"크리닉 라인 산성 샴푸"},{"id":"p32","n":"플라스크 산화제","cat":"염색·컬러","best":false,"qty":140,"desc":"플라스크 보타니 헤어칼라 전용 산화제"},{"id":"p33","n":"해든 루니크 실크헤어에센스","cat":"클리닉·오일","best":false,"qty":89,"desc":"실크 헤어 에센스"},{"id":"p34","n":"아로즈 리브인폼","cat":"클리닉·오일","best":false,"qty":78,"desc":"리브인 폼 (세팅·스타일링)"},{"id":"p35","n":"익스트라 샴푸","cat":"두피·샴푸","best":false,"qty":70,"desc":"대용량 살롱 샴푸"},{"id":"p36","n":"라벤더 스켈프팩","cat":"두피·샴푸","best":false,"qty":113,"desc":"두피 진정 팩"},{"id":"p37","n":"파스타 두피보호제","cat":"두피·샴푸","best":false,"qty":75,"desc":"염색·펌 전 두피 보호제"},{"id":"p38","n":"쉐어글로스","cat":"클리닉·오일","best":false,"qty":18,"desc":"광택 마무리제"},{"id":"p39","n":"해든 라벤더 스켈프 팩","cat":"두피·샴푸","best":false,"qty":41,"desc":"라벤더 두피 팩"},{"id":"p40","n":"바이오 산성샴푸","cat":"두피·샴푸","best":false,"qty":64,"desc":"산성 샴푸 (염색·펌 후 모발용)"},{"id":"p41","n":"해든 살롱드아르떼3종세트","cat":"기타·기기","best":false,"qty":30,"desc":"샴푸·트리트먼트 3종 세트"},{"id":"p42","n":"데미","cat":"기타·기기","best":false,"qty":102,"desc":""},{"id":"p43","n":"로이 키핑세트","cat":"기타·기기","best":false,"qty":16,"desc":"로이 키핑 세트"},{"id":"p44","n":"이스티프 탈색약","cat":"염색·컬러","best":false,"qty":38,"desc":"모발 탈색용 블리치"},{"id":"p45","n":"펄샤이닝","cat":"클리닉·오일","best":false,"qty":37,"desc":"펄 광택제"},{"id":"p46","n":"해든 산성샴푸","cat":"두피·샴푸","best":false,"qty":56,"desc":"산성 샴푸 (염색·펌 후 모발용)"},{"id":"p47","n":"슈퍼 픽싱 스타일","cat":"기타·기기","best":false,"qty":73,"desc":"픽싱 스타일링제"},{"id":"p48","n":"이지펌","cat":"펌·매직","best":false,"qty":150,"desc":"간편 펌제"},{"id":"p49","n":"너리싱 샴푸","cat":"두피·샴푸","best":false,"qty":44,"desc":"영양 샴푸"},{"id":"p50","n":"보톡스복구크리닉","cat":"클리닉·오일","best":false,"qty":2,"desc":"손상모 복구 크리닉"},{"id":"p51","n":"너리싱 트리트먼트","cat":"클리닉·오일","best":false,"qty":137,"desc":"영양 트리트먼트"},{"id":"p52","n":"뷰티월드 실크세라 텍스춰펌","cat":"펌·매직","best":false,"qty":120,"desc":"텍스춰펌"},{"id":"p53","n":"피엘 세라티브오일세트","cat":"클리닉·오일","best":false,"qty":24,"desc":"세라티브 오일 세트"},{"id":"p54","n":"오아시스 헤어밤","cat":"클리닉·오일","best":false,"qty":149,"desc":"헤어 밤 (영양·정리)"},{"id":"p55","n":"피엘 중성칼라","cat":"염색·컬러","best":false,"qty":49,"desc":"중성(새치) 칼라"},{"id":"p56","n":"해피원 크리릭","cat":"기타·기기","best":false,"qty":16,"desc":"모발 크리닉"},{"id":"p57","n":"플라스크 파워매직","cat":"펌·매직","best":false,"qty":35,"desc":"매직약"},{"id":"p58","n":"해피원 크리닉","cat":"클리닉·오일","best":false,"qty":40,"desc":"모발 크리닉"},{"id":"p59","n":"프로텍트 스프레이","cat":"클리닉·오일","best":false,"qty":21,"desc":"모발 보호 스프레이"},{"id":"p60","n":"플라스크 조정색","cat":"염색·컬러","best":false,"qty":60,"desc":"염색 색상 조정용 컬러"},{"id":"p61","n":"쉬에뜨염색","cat":"염색·컬러","best":false,"qty":72,"desc":"살롱 염모제"},{"id":"p62","n":"에르노브 닥터스켈프비타민샴푸","cat":"두피·샴푸","best":false,"qty":15,"desc":"두피 비타민 샴푸"},{"id":"p63","n":"에르노브 헤드스파트리트먼트","cat":"클리닉·오일","best":false,"qty":15,"desc":"헤드스파 트리트먼트"},{"id":"p64","n":"로이 리페어 미스트 트리트먼트","cat":"두피·샴푸","best":false,"qty":45,"desc":"손상모 리페어 미스트"},{"id":"p65","n":"jmw드라이기","cat":"기타·기기","best":false,"qty":6,"desc":"미용실 드라이기"},{"id":"p66","n":"줄기세포샴푸","cat":"두피·샴푸","best":false,"qty":10,"desc":"두피 케어 샴푸"},{"id":"p67","n":"메리쯔 아르간오일","cat":"클리닉·오일","best":false,"qty":22,"desc":"아르간 헤어 오일"},{"id":"p68","n":"라코하 왁싱","cat":"기타·기기","best":false,"qty":29,"desc":"왁싱용 왁스"},{"id":"p69","n":"퍼스트크리닉","cat":"클리닉·오일","best":false,"qty":6,"desc":"모발 크리닉"},{"id":"p70","n":"플랑플랑 쿨샴푸","cat":"두피·샴푸","best":false,"qty":73,"desc":"쿨링 샴푸"},{"id":"p71","n":"뉴겐 리액션cmc","cat":"클리닉·오일","best":false,"qty":9,"desc":"CMC 성분 크리닉"},{"id":"p72","n":"에바 레볼루션1","cat":"기타·기기","best":false,"qty":2,"desc":""},{"id":"p73","n":"뉴겐 ppt","cat":"클리닉·오일","best":false,"qty":15,"desc":"모발 단백질 보충 PPT"},{"id":"p74","n":"익스트라 컨디셔너","cat":"기타·기기","best":false,"qty":23,"desc":"대용량 살롱 컨디셔너"},{"id":"p75","n":"뉴겐 티트리에몰리언트","cat":"기타·기기","best":false,"qty":25,"desc":"티트리 두피 에센스"},{"id":"p76","n":"쉬에뜨 가스스프레이","cat":"염색·컬러","best":false,"qty":56,"desc":"스프레이 타입 염모제"},{"id":"p77","n":"디비나칼라","cat":"염색·컬러","best":false,"qty":39,"desc":"살롱 염모제"},{"id":"p78","n":"컨서스 산화제","cat":"염색·컬러","best":false,"qty":17,"desc":"컨서스칼라 전용 산화제"},{"id":"p79","n":"에르노브3종세트","cat":"기타·기기","best":false,"qty":10,"desc":"에르노브 3종 세트"},{"id":"p80","n":"로이 어메이징오일","cat":"클리닉·오일","best":false,"qty":16,"desc":"헤어 오일"},{"id":"p81","n":"후지파지","cat":"기타·기기","best":false,"qty":6,"desc":"펌 로드 고정지(펌지)"},{"id":"p82","n":"서프라리스","cat":"펌·매직","best":false,"qty":9,"desc":"펌제·중화제 라인"},{"id":"p83","n":"커트보","cat":"기타·기기","best":false,"qty":11,"desc":"커트 시술용 케이프"},{"id":"p84","n":"뉴겐 매트왁스","cat":"기타·기기","best":false,"qty":25,"desc":"매트 왁스"},{"id":"p85","n":"나노힐 테라피스트","cat":"클리닉·오일","best":false,"qty":2,"desc":"모발 테라피"},{"id":"p86","n":"나노힐 프로테인마스크","cat":"클리닉·오일","best":false,"qty":3,"desc":"단백질 마스크"},{"id":"p87","n":"라코하 데미지케어","cat":"클리닉·오일","best":false,"qty":12,"desc":"손상모 케어"},{"id":"p88","n":"염색보 소","cat":"염색·컬러","best":false,"qty":16,"desc":"염색 시술용 방수 케이프 (소)"},{"id":"p89","n":"뉴겐 아우라매직","cat":"펌·매직","best":false,"qty":20,"desc":"매직약"},{"id":"p90","n":"로이 아쿠아 쿨샴푸","cat":"두피·샴푸","best":false,"qty":13,"desc":"쿨링 두피 샴푸"},{"id":"p91","n":"바이오 에너제틱 비비칼라","cat":"염색·컬러","best":false,"qty":11,"desc":"새치 커버 비비칼라"},{"id":"p92","n":"라코하 헤나","cat":"염색·컬러","best":false,"qty":23,"desc":"헤나 염색"},{"id":"p93","n":"jmw매직기","cat":"기타·기기","best":false,"qty":1,"desc":"매직기(고데기)"},{"id":"p94","n":"쉬에뜨 글레이즈","cat":"클리닉·오일","best":false,"qty":23,"desc":"광택 글레이즈"},{"id":"p95","n":"나노힐ppt","cat":"클리닉·오일","best":false,"qty":3,"desc":"단백질(PPT) 앰플"},{"id":"p96","n":"파이모아염색","cat":"염색·컬러","best":false,"qty":20,"desc":"살롱 염모제"},{"id":"p97","n":"바이오 컬링","cat":"펌·매직","best":false,"qty":20,"desc":"컬링(웨이브) 시술제"},{"id":"p98","n":"로이 치오 웨이브로션","cat":"펌·매직","best":false,"qty":50,"desc":"치오 웨이브(펌) 로션"},{"id":"p99","n":"에바 레볼루션2","cat":"기타·기기","best":false,"qty":2,"desc":""},{"id":"p100","n":"강빈 프로바리깡","cat":"기타·기기","best":false,"qty":16,"desc":"바리깡(이발기)"},{"id":"p101","n":"비건탈색","cat":"염색·컬러","best":false,"qty":2,"desc":"비건 탈색약"},{"id":"p102","n":"로이 산화제","cat":"염색·컬러","best":false,"qty":14,"desc":"로이 염모제 전용 산화제"},{"id":"p103","n":"로이 인텐시브 너리싱샴푸","cat":"두피·샴푸","best":false,"qty":8,"desc":"집중 영양 샴푸"},{"id":"p104","n":"로이 과수중화제","cat":"펌·매직","best":false,"qty":18,"desc":"펌 후 과산화 중화제"},{"id":"p105","n":"나노힐 리페어","cat":"클리닉·오일","best":false,"qty":2,"desc":"손상모 리페어"},{"id":"p106","n":"나노힐 코트","cat":"클리닉·오일","best":false,"qty":2,"desc":"모발 코팅"},{"id":"p107","n":"라쿠아Lpp","cat":"클리닉·오일","best":false,"qty":3,"desc":"단백질(LPP) 앰플"},{"id":"p108","n":"택배중대","cat":"기타·기기","best":false,"qty":18,"desc":"포장용 택배 봉투 (중)"},{"id":"p109","n":"아로즈 액상중화제","cat":"펌·매직","best":false,"qty":17,"desc":"펌 후 액상 중화제"},{"id":"p110","n":"엔씨 보색샴푸","cat":"두피·샴푸","best":false,"qty":5,"desc":"보색(컬러 유지) 샴푸"},{"id":"p111","n":"레쟈날","cat":"기타·기기","best":false,"qty":10,"desc":""},{"id":"p112","n":"jmw오일","cat":"클리닉·오일","best":false,"qty":5,"desc":"헤어 오일"},{"id":"p113","n":"쉬에뜨 구형","cat":"기타·기기","best":false,"qty":16,"desc":"이전 버전 재고"},{"id":"p114","n":"프로폴리스 콜라겐ppt","cat":"클리닉·오일","best":false,"qty":6,"desc":"프로폴리스·콜라겐 단백질 앰플"},{"id":"p115","n":"드라이보","cat":"기타·기기","best":false,"qty":10,"desc":"드라이 시술용 케이프"},{"id":"p116","n":"파이모아 프로텍트크림","cat":"클리닉·오일","best":false,"qty":3,"desc":"염색 전 두피 보호 크림"},{"id":"p117","n":"임프레션칼라 산화제","cat":"염색·컬러","best":false,"qty":7,"desc":"임프레션칼라 전용 산화제"},{"id":"p118","n":"pl통젤","cat":"기타·기기","best":false,"qty":12,"desc":"젤 타입 스타일링제"},{"id":"p119","n":"비움샴푸","cat":"두피·샴푸","best":false,"qty":4,"desc":"두피 정돈 샴푸"},{"id":"p120","n":"수건","cat":"기타·기기","best":false,"qty":30,"desc":"미용실용 수건"},{"id":"p121","n":"바이오 샴푸","cat":"두피·샴푸","best":false,"qty":6,"desc":"살롱 샴푸"},{"id":"p122","n":"택배소","cat":"기타·기기","best":false,"qty":12,"desc":"포장용 택배 봉투 (소)"},{"id":"p123","n":"이어캡","cat":"기타·기기","best":false,"qty":2,"desc":"시술할 때 귀 보호용 캡"},{"id":"p124","n":"염색보 대","cat":"염색·컬러","best":false,"qty":2,"desc":"염색 시술용 방수 케이프 (대)"},{"id":"p125","n":"오버나이트 증정용","cat":"기타·기기","best":false,"qty":2,"desc":"증정용 오버나이트크림"},{"id":"p126","n":"뉴겐 ph","cat":"클리닉·오일","best":false,"qty":1,"desc":"pH 밸런싱제"},{"id":"p127","n":"데미산화제","cat":"염색·컬러","best":false,"qty":1,"desc":"데미 칼라 전용 산화제"},{"id":"p128","n":"하수오 왁싱","cat":"기타·기기","best":false,"qty":1,"desc":"왁싱용 왁스"},{"id":"p129","n":"부직포","cat":"기타·기기","best":false,"qty":1,"desc":"시술·정리용 부직포"},{"id":"p130","n":"페이스필름","cat":"기타·기기","best":false,"qty":1,"desc":"시술할 때 얼굴 보호용 필름"},{"id":"p131","n":"장갑","cat":"기타·기기","best":false,"qty":1,"desc":"염색·시술용 장갑"},{"id":"p132","n":"디바매직기행사용","cat":"기타·기기","best":false,"qty":4,"desc":"행사용 매직기"}];
-var DETAILS = {"플라스크 보타니 헤어칼라":{"summary":"선명한 발색과 부드러운 발림성의 미용실 데일리 염모제","specs":[["단가","5,500원"],["용량","150g 대용량 (기능성 화장품)"],["특징","새치 커버부터 멋내기 멀티 컬러까지 모두 사용 가능한 고발색 살롱 크림 염모제"],["사용법","1제(염모제)와 2제(산화제 3%·6%·9%)를 1:1 비율로 혼합한 뒤 모발에 도포하고 약 30분 방치"],["주요 컬러","내추럴(1.0~13.0), 애쉬(.1), 매트(.7), 옐로우(.3), 오렌지(OA), 쿠퍼(.4), 레드(RA), 레드와인(RW), 바이올렛(VL) 등"],["제조사","(주)아이뷰티월드 (FLASK)"]],"note":"용량·색상 차트는 주문 시 문의해 주세요."}};
+var DETAILS = {"플라스크 보타니 헤어칼라":{"summary":"선명한 발색과 부드러운 발림성의 미용실 데일리 염모제","specs":[["단가","5,500원"],["용량","150g 대용량 (기능성 화장품)"],["특징","새치 커버부터 멋내기 멀티 컬러까지 모두 사용 가능한 고발색 살롱 크림 염모제"],["사용법","1제(염모제)와 2제(산화제 3%·6%·9%)를 1:1 비율로 혼합한 뒤 모발에 도포하고 약 30분 방치"],["주요 컬러","내추럴(1.0~13.0), 애쉬(.1), 매트(.7), 옐로우(.3), 오렌지(OA), 쿠퍼(.4), 레드(RA), 레드와인(RW), 바이올렛(VL) 등"],["제조사","(주)아이뷰티월드 (FLASK)"]],"note":"색상(호수)은 아래에서 골라 담으면 주문서에 [계열 호수]로 표기됩니다. 재고 없는 호수는 따로 안내드립니다."}};
+var OPTIONS = {"플라스크 보타니 헤어칼라":[["내추럴",["1.0","3.0","4.0","5.0","6.0","7.0","8.0","9.0","10.0","11.0","12.0","13.0"]],["애쉬",["2.1","6.1","8.1","9.1","10.1","12.1"]],["매트",["6.7","7.7","8.7","9.7","10.7","11.7"]],["옐로우",["5.3","6.3","7.3","8.3","9.3","10.3","11.3","12.3"]],["오렌지",["8OA","9OA","10OA","12OA"]],["쿠퍼",["5.4","7.4","8.4","9.4","12.4"]],["레드",["6RA","8RA","10RA","12RA"]],["레드와인",["5RW","6RW","8RW","10RW","12RW"]],["바이올렛",["8VL","9VL","10VL","12VL"]]]};
 var CATS = [
   {name: "인기 BEST", key: "best"},
   {name: "전체", key: "all"},
@@ -232,6 +277,164 @@ try {
 
 function saveCart() {
   try { localStorage.setItem("cat::cart", JSON.stringify(cart)); } catch (e) {}
+}
+
+/* ── 색상(호수) 옵션 ──────────────────────────────────────────────
+   OPTIONS = { "제품명": [["계열", ["호수", ...]], ...] }
+   장바구니 키: 옵션 제품은 "제품ID|계열 호수"(예: p0|내추럴 5.0), 옵션 없는 제품은 "제품ID". */
+var BYID = {};
+for (var _bi = 0; _bi < ITEMS.length; _bi++) BYID[ITEMS[_bi].id] = ITEMS[_bi];
+
+function optGroups(it) { return (it && OPTIONS[it.n]) || null; }
+function isOptItem(it) { return !!optGroups(it); }
+function lineKey(id, label) { return label ? id + "|" + label : id; }
+
+function optFlat(it) {
+  var gs = optGroups(it);
+  if (!gs) return [];
+  var out = [];
+  for (var gi = 0; gi < gs.length; gi++) {
+    var g = gs[gi][0], codes = gs[gi][1];
+    for (var ci = 0; ci < codes.length; ci++) {
+      out.push({ g: g, code: codes[ci], label: g + " " + codes[ci], gi: gi, ci: ci, ord: gi * 1000 + ci });
+    }
+  }
+  return out;
+}
+
+function optLabelOrder(it, label) {
+  var f = optFlat(it);
+  for (var i = 0; i < f.length; i++) if (f[i].label === label) return f[i].ord;
+  return 9999999;
+}
+
+function optQty(it, label) { return cart[lineKey(it.id, label)] || 0; }
+
+function optTotal(it) {
+  var f = optFlat(it), n = 0;
+  for (var i = 0; i < f.length; i++) n += optQty(it, f[i].label);
+  return n;
+}
+
+function optWords(it) {
+  var f = optFlat(it), s = [];
+  for (var i = 0; i < f.length; i++) s.push(f[i].code);
+  return s.join(" ");
+}
+
+// 색상 없이 담겨 있던 예전 줄(제품ID만 있는 키)은 색상을 알 수 없으므로 정리한다.
+(function () {
+  var changed = false;
+  for (var k in cart) {
+    if (!Object.prototype.hasOwnProperty.call(cart, k)) continue;
+    if (k.indexOf("|") >= 0) continue;
+    if (BYID[k] && isOptItem(BYID[k])) { delete cart[k]; changed = true; }
+  }
+  if (changed) saveCart();
+})();
+
+var detailFilter = "전체";
+
+function renderOptAll(it) {
+  var gs = optGroups(it) || [];
+  var f = optFlat(it);
+  var modal = document.querySelector("#detailBg .modal");
+  var keep = modal ? modal.scrollTop : 0;
+
+  var chips = document.getElementById("dOptChips");
+  chips.textContent = "";
+
+  function addChip(name, count) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt-chip" + (detailFilter === name ? " on" : "");
+    b.appendChild(document.createTextNode(name));
+    if (count) {
+      var nb = document.createElement("b");
+      nb.textContent = String(count);
+      b.appendChild(nb);
+    }
+    b.onclick = function () { detailFilter = name; renderOptAll(it); };
+    chips.appendChild(b);
+  }
+
+  var allCount = 0;
+  for (var i = 0; i < f.length; i++) allCount += optQty(it, f[i].label);
+  addChip("전체", allCount);
+  for (var gi = 0; gi < gs.length; gi++) {
+    var cnt = 0;
+    for (var j = 0; j < f.length; j++) if (f[j].gi === gi) cnt += optQty(it, f[j].label);
+    addChip(gs[gi][0], cnt);
+  }
+
+  var rows = document.getElementById("dOptRows");
+  rows.textContent = "";
+  f.forEach(function (c) {
+    if (detailFilter !== "전체" && c.g !== detailFilter) return;
+    var q = optQty(it, c.label);
+    var row = document.createElement("div");
+    row.className = "opt-row" + (q > 0 ? " on" : "");
+    if (detailFilter === "전체") {
+      var gb = document.createElement("span");
+      gb.className = "opt-grp";
+      gb.textContent = c.g;
+      row.appendChild(gb);
+    }
+    var cd = document.createElement("span");
+    cd.className = "opt-code";
+    cd.textContent = c.code;
+    row.appendChild(cd);
+
+    var st = document.createElement("div");
+    st.className = "stepper";
+    var bm = document.createElement("button");
+    bm.type = "button";
+    bm.className = "step-btn";
+    bm.textContent = "−";
+    if (q <= 0) bm.disabled = true;
+    bm.onclick = function () {
+      var cur = cart[lineKey(it.id, c.label)] || 0;
+      if (cur <= 0) return;
+      setLine(lineKey(it.id, c.label), cur - 1);
+      renderOptAll(it);
+    };
+    var sv = document.createElement("span");
+    sv.className = "step-val";
+    sv.textContent = String(q);
+    var bp = document.createElement("button");
+    bp.type = "button";
+    bp.className = "step-btn add";
+    bp.textContent = "+";
+    bp.onclick = function () {
+      var cur = cart[lineKey(it.id, c.label)] || 0;
+      setLine(lineKey(it.id, c.label), cur + 1);
+      renderOptAll(it);
+    };
+    st.appendChild(bm);
+    st.appendChild(sv);
+    st.appendChild(bp);
+    row.appendChild(st);
+    rows.appendChild(row);
+  });
+
+  var n2 = 0, amt = 0;
+  for (var z = 0; z < f.length; z++) {
+    var qq = optQty(it, f[z].label);
+    n2 += qq;
+    if (it.price) amt += it.price * qq;
+  }
+  var sum = document.getElementById("dOptSum");
+  sum.textContent = "";
+  if (!n2) {
+    sum.textContent = "호수를 골라 담아 주세요";
+  } else {
+    sum.appendChild(document.createTextNode("총 "));
+    var bb = document.createElement("b");
+    bb.textContent = String(n2);
+    sum.appendChild(bb);
+    sum.appendChild(document.createTextNode("개" + (amt ? " · " + won(amt) : "")));
+  }
+  if (modal) modal.scrollTop = keep;
 }
 
 var toastTimer = null;
@@ -279,7 +482,7 @@ function filtered() {
   var qn = curQ.trim().toLowerCase().replace(/\s+/g, "");
   return ITEMS.filter(function (it) {
     if (qn) {
-      var hay = (it.n + " " + (it.desc || "") + " " + it.cat).toLowerCase().replace(/\s+/g, "");
+      var hay = (it.n + " " + (it.desc || "") + " " + it.cat + " " + optWords(it)).toLowerCase().replace(/\s+/g, "");
       return hay.indexOf(qn) >= 0;
     }
     if (curCat === "인기 BEST" && !it.best) return false;
@@ -365,50 +568,74 @@ function renderGrid() {
     pr.className = "price-note" + (it.price ? " has-price" : "");
     pr.textContent = it.price ? won(it.price) : "단가 문의";
 
-    var st = document.createElement("div");
-    st.className = "stepper";
-    var qty = cart[it.id] || 0;
-
-    if (qty > 0) {
-      var bm = document.createElement("button");
-      bm.type = "button";
-      bm.className = "step-btn";
-      bm.textContent = "−";
-      bm.onclick = function (e) { if (e) e.stopPropagation(); setQty(it.id, (cart[it.id] || 0) - 1); };
-      var sv = document.createElement("span");
-      sv.className = "step-val";
-      sv.textContent = String(qty);
-      st.appendChild(bm);
-      st.appendChild(sv);
-    }
-    var bp = document.createElement("button");
-    bp.type = "button";
-    bp.className = "step-btn add";
-    bp.textContent = "+";
-    bp.onclick = function (e) { if (e) e.stopPropagation(); setQty(it.id, (cart[it.id] || 0) + 1); };
-    st.appendChild(bp);
-
     foot.appendChild(pr);
-    foot.appendChild(st);
+
+    if (isOptItem(it)) {
+      var nOpt = optTotal(it);
+      var pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "pick-btn" + (nOpt ? " has" : "");
+      pick.textContent = nOpt ? "총 " + nOpt + "개 · 색상 변경" : "색상 선택";
+      pick.onclick = function (e) { if (e) e.stopPropagation(); openDetail(it); };
+      foot.appendChild(pick);
+    } else {
+      var st = document.createElement("div");
+      st.className = "stepper";
+      var qty = cart[it.id] || 0;
+
+      if (qty > 0) {
+        var bm = document.createElement("button");
+        bm.type = "button";
+        bm.className = "step-btn";
+        bm.textContent = "−";
+        bm.onclick = function (e) { if (e) e.stopPropagation(); setQty(it.id, (cart[it.id] || 0) - 1); };
+        var sv = document.createElement("span");
+        sv.className = "step-val";
+        sv.textContent = String(qty);
+        st.appendChild(bm);
+        st.appendChild(sv);
+      }
+      var bp = document.createElement("button");
+      bp.type = "button";
+      bp.className = "step-btn add";
+      bp.textContent = "+";
+      bp.onclick = function (e) { if (e) e.stopPropagation(); setQty(it.id, (cart[it.id] || 0) + 1); };
+      st.appendChild(bp);
+      foot.appendChild(st);
+    }
     card.appendChild(head);
     card.appendChild(foot);
     grid.appendChild(card);
   });
 }
 
-function setQty(id, q) {
-  if (q <= 0) delete cart[id];
-  else cart[id] = q;
+function setLine(key, q) {
+  if (q <= 0) delete cart[key];
+  else cart[key] = q;
   saveCart();
   renderGrid();
   renderDock();
 }
 
+function setQty(id, q) { setLine(id, q); }
+
 function cartEntries() {
   var out = [];
-  ITEMS.forEach(function (it) {
-    var q = cart[it.id] || 0;
-    if (q > 0) out.push({ item: it, qty: q });
+  for (var k in cart) {
+    if (!Object.prototype.hasOwnProperty.call(cart, k)) continue;
+    var q = cart[k];
+    if (!(q > 0)) continue;
+    var bar = k.indexOf("|");
+    var id = bar < 0 ? k : k.slice(0, bar);
+    var opt = bar < 0 ? "" : k.slice(bar + 1);
+    var it = BYID[id];
+    if (!it) continue;
+    out.push({ key: k, item: it, opt: opt, qty: q });
+  }
+  out.sort(function (a, b) {
+    var ia = ITEMS.indexOf(a.item), ib = ITEMS.indexOf(b.item);
+    if (ia !== ib) return ia - ib;
+    return optLabelOrder(a.item, a.opt) - optLabelOrder(b.item, b.opt);
   });
   return out;
 }
@@ -423,8 +650,13 @@ function renderDock() {
   dock.style.display = "block";
   var total = 0;
   var amt = 0;
-  entries.forEach(function (e) { total += e.qty; if (e.item.price) amt += e.item.price * e.qty; });
-  document.getElementById("sumKinds").textContent = String(entries.length);
+  var kinds = {};
+  entries.forEach(function (e) {
+    total += e.qty;
+    kinds[e.item.id] = 1;
+    if (e.item.price) amt += e.item.price * e.qty;
+  });
+  document.getElementById("sumKinds").textContent = String(Object.keys(kinds).length);
   document.getElementById("sumQty").textContent = String(total);
   document.getElementById("sumAmt").textContent = amt ? " · " + won(amt) : "";
 }
@@ -435,6 +667,11 @@ function renderDetailStepper() {
   var box = document.getElementById("dStepper");
   box.textContent = "";
   if (!detailItem) return;
+  if (isOptItem(detailItem)) {
+    // 색상 옵션 제품은 색상별 수량 섹션에서 담는다.
+    document.getElementById("dAmt").textContent = "";
+    return;
+  }
   var qty = cart[detailItem.id] || 0;
   if (qty > 0) {
     var bm = document.createElement("button");
@@ -533,7 +770,26 @@ function openDetail(it) {
     pw.style.display = "none";
   }
   renderDetailStepper();
+  var isOpt = isOptItem(it);
+  var sec = document.getElementById("dOptSec");
+  document.getElementById("dFoot").style.display = isOpt ? "none" : "flex";
+  if (isOpt) {
+    detailFilter = "전체";
+    sec.style.display = "block";
+    renderOptAll(it);
+  } else {
+    sec.style.display = "none";
+  }
   document.getElementById("detailBg").className = "modal-bg open";
+  var md = document.querySelector("#detailBg .modal");
+  if (md) {
+    if (isOpt) {
+      var top = sec.getBoundingClientRect().top - md.getBoundingClientRect().top + md.scrollTop - 10;
+      md.scrollTop = Math.max(0, top);
+    } else {
+      md.scrollTop = 0;
+    }
+  }
 }
 
 function closeDetail() {
@@ -547,13 +803,14 @@ function buildOrderText() {
   var amt = 0;
   var ask = false;
   entries.forEach(function (e) {
+    var nm = e.item.n + (e.opt ? " [" + e.opt + "]" : "");
     if (e.item.price) {
       var lineAmt = e.item.price * e.qty;
       amt += lineAmt;
-      lines.push("- " + e.item.n + " : " + e.qty + "개 (단가 " + won(e.item.price) + ") = " + won(lineAmt));
+      lines.push("- " + nm + " : " + e.qty + "개 (단가 " + won(e.item.price) + ") = " + won(lineAmt));
     } else {
       ask = true;
-      lines.push("- " + e.item.n + " : " + e.qty + "개 (단가 문의)");
+      lines.push("- " + nm + " : " + e.qty + "개 (단가 문의)");
     }
   });
   lines.push("");
@@ -569,7 +826,7 @@ function updateSms() {
   document.getElementById("btnSms").setAttribute("href", href);
 }
 
-function openModal() {
+function renderCart() {
   var entries = cartEntries();
   if (!entries.length) {
     document.getElementById("modalBg").className = "modal-bg";
@@ -578,33 +835,89 @@ function openModal() {
   }
   var ul = document.getElementById("cartList");
   ul.textContent = "";
+  var total = 0;
+  var amt = 0;
+  var kinds = {};
   entries.forEach(function (e) {
+    total += e.qty;
+    kinds[e.item.id] = 1;
+    var lineAmt = e.item.price ? e.item.price * e.qty : 0;
+    amt += lineAmt;
+
     var li = document.createElement("li");
-    var sp = document.createElement("span");
-    sp.textContent = e.item.n;
-    var rt = document.createElement("strong");
-    rt.textContent = e.qty + "개";
+    li.className = "cart-row";
+
+    var info = document.createElement("div");
+    info.className = "cart-info";
+    var nm = document.createElement("div");
+    nm.className = "cart-name";
+    nm.textContent = e.item.n;
+    if (e.opt) {
+      var em = document.createElement("em");
+      em.textContent = " [" + e.opt + "]";
+      nm.appendChild(em);
+    }
+    var sub = document.createElement("div");
+    sub.className = "cart-sub";
+    sub.textContent = e.item.price
+      ? "단가 " + won(e.item.price) + " · " + won(lineAmt)
+      : "단가 문의";
+    info.appendChild(nm);
+    info.appendChild(sub);
+
+    var ctl = document.createElement("div");
+    ctl.className = "cart-ctl";
+    var st = document.createElement("div");
+    st.className = "stepper";
+    var bm = document.createElement("button");
+    bm.type = "button";
+    bm.className = "step-btn";
+    bm.textContent = "−";
+    bm.onclick = function () { setLine(e.key, e.qty - 1); renderCart(); };
+    var sv = document.createElement("span");
+    sv.className = "step-val";
+    sv.textContent = String(e.qty);
+    var bp = document.createElement("button");
+    bp.type = "button";
+    bp.className = "step-btn add";
+    bp.textContent = "+";
+    bp.onclick = function () { setLine(e.key, e.qty + 1); renderCart(); };
+    st.appendChild(bm);
+    st.appendChild(sv);
+    st.appendChild(bp);
+
     var rm = document.createElement("button");
     rm.type = "button";
+    rm.className = "cart-del";
     rm.textContent = "✕";
-    rm.style.cssText = "border:none;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px";
-    rm.onclick = function () { setQty(e.item.id, 0); openModal(); };
-    var right = document.createElement("div");
-    right.style.cssText = "display:flex;align-items:center;gap:4px";
-    right.appendChild(rt);
-    if (e.item.price) {
-      var am = document.createElement("div");
-      am.style.cssText = "font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap";
-      am.textContent = won(e.item.price * e.qty);
-      right.appendChild(am);
-    }
-    right.appendChild(rm);
-    li.appendChild(sp);
-    li.appendChild(right);
+    rm.onclick = function () { setLine(e.key, 0); renderCart(); };
+
+    ctl.appendChild(st);
+    ctl.appendChild(rm);
+    li.appendChild(info);
+    li.appendChild(ctl);
     ul.appendChild(li);
   });
+
+  var sum = document.getElementById("cartSum");
+  sum.textContent = "";
+  sum.appendChild(document.createTextNode("담은 " + Object.keys(kinds).length + "종 · 총 "));
+  var tb = document.createElement("b");
+  tb.textContent = String(total);
+  sum.appendChild(tb);
+  sum.appendChild(document.createTextNode("개" + (amt ? " · " + won(amt) : "")));
+
   document.getElementById("orderText").value = buildOrderText();
   updateSms();
+}
+
+function openModal() {
+  if (!cartEntries().length) {
+    document.getElementById("modalBg").className = "modal-bg";
+    toast("담은 제품이 없습니다.");
+    return;
+  }
+  renderCart();
   document.getElementById("modalBg").className = "modal-bg open";
 }
 
@@ -663,6 +976,12 @@ document.getElementById("btnClear").onclick = function () {
 };
 document.getElementById("btnShare").onclick = shareLink;
 document.getElementById("btnDetailClose").onclick = closeDetail;
+document.getElementById("dOptDone").onclick = function () {
+  var it = detailItem;
+  var n = it ? optTotal(it) : 0;
+  closeDetail();
+  if (n) toast("총 " + n + "개 담았습니다.");
+};
 document.getElementById("detailBg").onclick = function (e) { if (e.target === this) closeDetail(); };
 
 renderCats();
